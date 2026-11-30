@@ -8,7 +8,7 @@ const FIELDS = {
 };
 
 function clean(raw) {
-  const out = { alerts: raw?.alerts !== false };
+  const out = { alerts: raw?.alerts !== false, widget: raw?.widget !== false, autoStart: raw?.autoStart === true };
   for (const [key, [min, max, fallback]] of Object.entries(FIELDS)) {
     const value = raw?.[key];
     const n = value === '' || value == null ? NaN : Math.round(Number(value));

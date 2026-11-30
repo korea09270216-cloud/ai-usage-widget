@@ -7,4 +7,6 @@ contextBridge.exposeInMainWorld('usage', {
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (settings) => ipcRenderer.invoke('settings:save', settings),
   preview: (level) => ipcRenderer.invoke('alert:preview', level),
+  fit: (height) => ipcRenderer.send('window:fit', height),
+  openMain: () => ipcRenderer.send('window:open'),
 });

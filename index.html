@@ -31,6 +31,10 @@
   input[type="number"] { width: 72px; background: #2a2c32; color: #e8e8ea; border: 1px solid #3a3c44; border-radius: 6px; padding: 4px 8px; font: inherit; text-align: right; }
   .previews { display: flex; gap: 8px; margin-top: 12px; }
   .previews button { flex: 1; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3a3c44; border: 3px solid #16171a; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: #565a65; }
 </style>
 </head>
 <body>
@@ -40,10 +44,12 @@
   </header>
   <section id="claude"></section>
   <section id="codex"></section>
-  <section aria-label="알림 설정">
+  <section aria-label="설정">
     <details>
-      <summary>알림 설정</summary>
+      <summary>설정</summary>
       <form id="settings-form">
+        <label>오른쪽 아래 작은 위젯 <input type="checkbox" name="widget"></label>
+        <label>윈도우 시작 시 자동 실행 <input type="checkbox" name="autoStart"></label>
         <label>알림 켜기 <input type="checkbox" name="alerts"></label>
         <label>알림창 표시 시간 (초) <input type="number" name="displaySeconds" min="1" max="120"></label>
         <label>사용량 확인 간격 (분) <input type="number" name="pollMinutes" min="2" max="120"></label>

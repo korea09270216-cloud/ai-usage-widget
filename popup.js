@@ -9,11 +9,20 @@ document.getElementById('card').className = `level${level}`;
 document.getElementById('title').textContent = TITLES[level];
 document.getElementById('gauge').style.animationDuration = `${seconds}s`;
 
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
 for (const item of items) {
   const li = document.createElement('li');
-  const reset = item.resetsAt ? ` · ${dateFmt.format(item.resetsAt)} 초기화` : '';
-  li.textContent = `${item.name} ${item.label} ${item.percent}%${reset}`;
-  li.title = li.textContent;
+  const scope = item.label.match(/\((.+)\)/)?.[1]; // '주간 (Fable)' → 'Fable'
+  const usage = el('p', 'usage', '주간 사용량 ');
+  usage.append(el('strong', '', `${item.percent}%`));
+  li.append(el('p', 'who', scope ? `${item.name} (${scope})` : item.name), usage);
+  if (item.resetsAt) li.append(el('p', 'reset', `${dateFmt.format(item.resetsAt)} 초기화`));
   document.getElementById('items').append(li);
 }
 

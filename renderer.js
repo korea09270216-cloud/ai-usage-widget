@@ -78,6 +78,14 @@ function draw() {
   if (!result) return;
   for (const key of Object.keys(NAMES)) render(key);
   updated.textContent = `${dateFmt.format(result.fetchedAt)} 조회`;
+  fit();
+}
+
+let fitted = 0;
+// 내용 높이가 바뀐 경우에만 창 높이를 맞춘다 (손으로 줄인 창은 그대로 둔다)
+function fit() {
+  const height = document.body.offsetHeight;
+  if (height !== fitted) window.usage.fit((fitted = height));
 }
 
 function apply(next) {
@@ -122,6 +130,7 @@ for (const preview of document.querySelectorAll('[data-preview]')) {
 
 button.addEventListener('click', refresh);
 window.usage.onResult(apply); // 자동 조회 결과
+form.parentElement.addEventListener('toggle', fit); // 설정 펼침 · 접힘
 setInterval(draw, 60 * 1000); // 남은 시간 표시만 갱신
 window.usage.getSettings().then(fillSettings);
 refresh();
