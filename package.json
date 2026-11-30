@@ -1,12 +1,12 @@
 {
   "name": "usage-widget",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "check": "node usage.js",
-    "dist": "electron-packager . AI-Usage --platform=win32 --arch=x64 --out=dist --overwrite --ignore=\"^/dist\" && powershell -NoProfile -Command \"Compress-Archive -Path dist/AI-Usage-win32-x64/* -DestinationPath dist/AI-Usage-win32-x64.zip -Force\""
+    "dist": "electron-packager . AI-Usage --platform=win32 --arch=x64 --out=dist --overwrite --ignore=\"^/dist\" && powershell -NoProfile -Command \"Get-ChildItem dist/AI-Usage-win32-x64/locales -Exclude ko.pak,en-US.pak | Remove-Item; Compress-Archive -Path dist/AI-Usage-win32-x64/* -DestinationPath dist/AI-Usage-win32-x64.zip -Force\""
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",

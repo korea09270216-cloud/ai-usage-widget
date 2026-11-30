@@ -182,6 +182,7 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     settings = settingsStore.load(settingsFile());
+    applyAutoStart(); // 폴더를 옮겨도 시작프로그램 경로가 따라가게 함
 
     ipcMain.handle('usage:read', () => poll());
     ipcMain.handle('usage:open', (event, key) => {
