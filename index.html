@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>AI 사용량</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #16171a; color: #e8e8ea; font: 13px/1.5 "Pretendard", "Malgun Gothic", sans-serif; padding: 14px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #8b8d94; font-size: 12px; }
+  button { background: #2a2c32; color: #e8e8ea; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:disabled { opacity: .5; cursor: default; }
+  .link { width: 100%; margin-top: 10px; }
+  section { background: #1f2024; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  h2 { font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
+  .plan { font-size: 11px; color: #8b8d94; text-transform: uppercase; }
+  .limit { margin-top: 12px; }
+  .row { display: flex; justify-content: space-between; }
+  .percent { font-weight: 700; }
+  .bar { height: 8px; background: #33353c; border-radius: 4px; margin: 5px 0; overflow: hidden; }
+  .bar div { height: 100%; background: var(--accent); }
+  .bar div.warn { background: #e8a13a; }
+  .bar div.full { background: #e5534b; }
+  .sub { color: #8b8d94; font-size: 12px; }
+  .reset { border-top: 1px solid #33353c; margin-top: 12px; padding-top: 10px; }
+  .error { color: #e8a13a; margin-top: 10px; }
+  #claude { --accent: #d97757; }
+  #codex { --accent: #4fa8a0; }
+  summary { cursor: pointer; font-size: 15px; font-weight: 700; }
+  label { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  input[type="number"] { width: 72px; background: #2a2c32; color: #e8e8ea; border: 1px solid #3a3c44; border-radius: 6px; padding: 4px 8px; font: inherit; text-align: right; }
+  .previews { display: flex; gap: 8px; margin-top: 12px; }
+  .previews button { flex: 1; }
+</style>
+</head>
+<body>
+  <header>
+    <span id="updated">불러오는 중…</span>
+    <button id="refresh" type="button">새로고침</button>
+  </header>
+  <section id="claude"></section>
+  <section id="codex"></section>
+  <section aria-label="알림 설정">
+    <details>
+      <summary>알림 설정</summary>
+      <form id="settings-form">
+        <label>알림 켜기 <input type="checkbox" name="alerts"></label>
+        <label>알림창 표시 시간 (초) <input type="number" name="displaySeconds" min="1" max="120"></label>
+        <label>사용량 확인 간격 (분) <input type="number" name="pollMinutes" min="2" max="120"></label>
+        <label>다시 알림 간격 (분, 0=끔) <input type="number" name="repeatMinutes" min="0" max="1440"></label>
+      </form>
+      <p class="sub">주간 한도 90 · 95 · 100% 를 넘을 때 알림. 다시 알림은 확인 간격마다 점검.</p>
+      <div class="previews">
+        <button type="button" data-preview="1">90% 보기</button>
+        <button type="button" data-preview="2">95% 보기</button>
+        <button type="button" data-preview="3">100% 보기</button>
+      </div>
+    </details>
+  </section>
+  <script src="renderer.js"></script>
+</body>
+</html>
